@@ -160,6 +160,54 @@ For STDIO:
 pnpm start-stdio
 ```
 
+## Vercel Web Analytics Integration
+
+This project includes integrated support for Vercel Web Analytics, which provides privacy-compliant analytics for your application.
+
+### Analytics Setup
+
+Vercel Web Analytics is already configured in this project via the `@vercel/analytics` package. The analytics system is initialized automatically when the server starts.
+
+#### Features
+
+- **Automatic page view tracking**: Every page view is automatically tracked
+- **Custom event tracking**: Use the `track-event` tool to track custom user interactions
+- **Performance monitoring**: Automatically captures Core Web Vitals data
+- **Privacy-compliant**: All analytics respect user privacy and GDPR/CCPA compliance
+
+#### Using the Analytics
+
+To track custom events in your xmcp application, use the provided `track-event` tool:
+
+```typescript
+// Example: Track a custom event
+{
+  "name": "track-event",
+  "arguments": {
+    "eventName": "user_signup",
+    "eventData": {
+      "plan": "premium",
+      "source": "api"
+    }
+  }
+}
+```
+
+#### Deployment
+
+Once deployed to Vercel, analytics data will be automatically collected and available in your [Vercel Dashboard](https://vercel.com/dashboard):
+
+1. Go to your project dashboard
+2. Click the **Analytics** tab
+3. View real-time page views, custom events, and performance metrics
+
+#### Learn More
+
+- [Vercel Web Analytics Documentation](https://vercel.com/docs/analytics)
+- [Custom Events Guide](https://vercel.com/docs/analytics/custom-events)
+- [Troubleshooting](https://vercel.com/docs/analytics/troubleshooting)
+- [Privacy & Compliance](https://vercel.com/docs/analytics/privacy-policy)
+
 ## Learn More
 
 - [xmcp Documentation](https://xmcp.dev/docs)
